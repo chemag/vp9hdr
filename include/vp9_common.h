@@ -79,6 +79,19 @@ enum InterpolationFilter : uint8_t {
 
 std::string InterpolationFilterToString(uint32_t interp_filter);
 
+// 3 Symbols (and abbreviated terms): segmentation and tiles
+// Number of segments allowed in segmentation map
+const uint32_t kMaxSegments = 8;
+// Number of segment features
+const uint32_t kSegLvlMax = 4;
+// Minimum width of a tile in units of superblocks
+const uint32_t kMinTileWidthB64 = 4;
+// Maximum width of a tile in units of superblocks
+const uint32_t kMaxTileWidthB64 = 64;
+// Number of loop filter reference deltas and mode deltas (6.2.8)
+const uint32_t kLoopFilterRefDeltas = 4;
+const uint32_t kLoopFilterModeDeltas = 2;
+
 // 3 Symbols (and abbreviated terms): reference frame types.
 // ref_frame_sign_bias[] is indexed by these.
 enum ReferenceFrame : uint8_t {
@@ -87,6 +100,11 @@ enum ReferenceFrame : uint8_t {
   GOLDEN_FRAME = 2,
   ALTREF_FRAME = 3,
 };
+
+// 4.9.2 s(n): Signed integer using n bits for the value and 1 bit for a
+// sign flag. Returns false if there are not enough bits left.
+bool read_signed_integer(BitBuffer* bit_buffer, size_t n,
+                         int32_t& value) noexcept;
 
 #if defined(FDUMP_DEFINE)
 // fdump() indentation help

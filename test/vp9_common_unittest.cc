@@ -52,6 +52,24 @@ TEST_F(Vp9CommonTest, TestInterpolationFilterToString) {
   EXPECT_EQ("invalid", InterpolationFilterToString(5));
 }
 
+TEST_F(Vp9CommonTest, TestReadSignedInteger) {
+  // s(6): 000010 0 (2), 000011 1 (-3), s(4): 1111 1 (-15)
+  const uint8_t buffer[] = {0x08, 0x1f, 0xe0};
+  BitBuffer bit_buffer(buffer, arraysize(buffer));
+  int32_t value = 0;
+  EXPECT_TRUE(read_signed_integer(&bit_buffer, 6, value));
+  EXPECT_EQ(2, value);
+  EXPECT_TRUE(read_signed_integer(&bit_buffer, 6, value));
+  EXPECT_EQ(-3, value);
+  EXPECT_TRUE(read_signed_integer(&bit_buffer, 4, value));
+  EXPECT_EQ(-15, value);
+  // not enough bits left (7 bits left, s(7) needs 8)
+  EXPECT_FALSE(read_signed_integer(&bit_buffer, 7, value));
+  // n too large
+  BitBuffer bit_buffer2(buffer, arraysize(buffer));
+  EXPECT_FALSE(read_signed_integer(&bit_buffer2, 17, value));
+}
+
 TEST_F(Vp9CommonTest, TestUnimplementedCount) {
   reset_unimplemented_count();
   EXPECT_EQ(0, get_unimplemented_count());

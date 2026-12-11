@@ -75,6 +75,27 @@ std::string InterpolationFilterToString(uint32_t interp_filter) {
   }
 }
 
+bool read_signed_integer(BitBuffer* bit_buffer, size_t n,
+                         int32_t& value) noexcept {
+  // s(n) only needs a small n (4 or 6 in the uncompressed header)
+  if (n > 16) {
+    return false;
+  }
+  uint32_t value_tmp;
+  uint32_t sign;
+  // value  f(n)
+  if (!bit_buffer->ReadBits(n, value_tmp)) {
+    return false;
+  }
+  // sign  f(1)
+  if (!bit_buffer->ReadBits(1, sign)) {
+    return false;
+  }
+  value = (sign == 1) ? -static_cast<int32_t>(value_tmp)
+                      : static_cast<int32_t>(value_tmp);
+  return true;
+}
+
 #if defined(FDUMP_DEFINE)
 int indent_level_incr(int indent_level) {
   return (indent_level == -1) ? -1 : (indent_level + 1);

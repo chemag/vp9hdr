@@ -1,0 +1,12 @@
+
+# cmake stuff
+build/
+
+# fuzzer crash/oom/timeout artifacts (see fuzz/Makefile)
+artifacts/
+
+# fuzzer run logs (see fuzz/Makefile)
+logs/
+
+# ffmpeg trace_headers dumps (see media/Makefile)
+media/*.bsf

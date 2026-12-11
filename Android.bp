@@ -1,0 +1,48 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Meta Platforms, Inc.
+// SPDX-License-Identifier: BSD-3-Clause
+
+// Soong build for AOSP imports of vp9hdr (e.g. as a liblcvm submodule).
+
+package {
+    default_applicable_licenses: ["vp9hdr_license"],
+}
+
+license {
+    name: "vp9hdr_license",
+    visibility: [":__subpackages__"],
+    license_kinds: [
+        "SPDX-license-identifier-BSD-3-Clause",
+    ],
+    license_text: [
+        "LICENSE",
+    ],
+}
+
+cc_library_shared {
+    name: "libvp9hdr",
+    vendor_available: true,
+    product_available: true,
+    host_supported: true,
+    srcs: ["src/*.cc"],
+    rtti: true,
+    // The warning flags match the CMake Debug build.
+    cflags: [
+        "-Wall",
+        "-Wextra",
+        "-Wunused-parameter",
+        "-Wshadow",
+        "-Wformat",
+        "-Wextra-semi",
+        "-Wextra-semi-stmt",
+        "-Wsign-conversion",
+        "-Werror",
+        "-fexceptions",
+        "-DFDUMP_DEFINE",
+        "-DFPRINT_ERRORS",
+    ],
+    local_include_dirs: [
+        "src",
+        "include",
+    ],
+    export_include_dirs: ["include"],
+}

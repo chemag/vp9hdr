@@ -26,3 +26,4 @@ endfunction()
 
 add_vp9_test(vp9_common_unittest)
 add_vp9_test(vp9_color_config_parser_unittest)
+add_vp9_test(vp9_frame_size_parser_unittest)

@@ -17,6 +17,7 @@ add_library(vp9hdr
     vp9_common.cc
     vp9_utils.cc
     vp9_color_config_parser.cc
+    vp9_frame_size_parser.cc
 )
 
 target_include_directories(vp9hdr PUBLIC ../include/)

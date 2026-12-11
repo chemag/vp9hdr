@@ -21,6 +21,7 @@ add_library(vp9hdr
     vp9_loop_filter_params_parser.cc
     vp9_quantization_params_parser.cc
     vp9_segmentation_params_parser.cc
+    vp9_tile_info_parser.cc
 )
 
 target_include_directories(vp9hdr PUBLIC ../include/)

@@ -19,16 +19,21 @@ from these files, and their parsed values were cross-checked against
 
 # 1. Files
 
-| File                   | Profile | Format       | Size    | Frames | Notes                                     |
-|------------------------|---------|--------------|---------|--------|-------------------------------------------|
-| `vp9_p0_420_8bit.ivf`  | 0       | 8-bit 4:2:0  | 176x144 | 20     | 2-pass, alt-ref (superframes), BT.709, tv |
-| `vp9_p1_444_8bit.ivf`  | 1       | 8-bit 4:4:4  | 176x144 | 10     | BT.709, tv                                |
-| `vp9_p2_420_10bit.ivf` | 2       | 10-bit 4:2:0 | 176x144 | 10     | BT.709, pc                                |
-| `vp9_p0_16x16.ivf`     | 0       | 8-bit 4:2:0  | 16x16   | 12     | crf 63, small enough to embed whole       |
+| File                             | Profile | Format       | Size    | Frames | Notes                                         |
+|----------------------------------|---------|--------------|---------|--------|-----------------------------------------------|
+| `vp9_p0_420_8bit.ivf`            | 0       | 8-bit 4:2:0  | 176x144 | 20     | 2-pass, alt-ref (superframes), BT.709, tv     |
+| `vp9_p1_444_8bit.ivf`            | 1       | 8-bit 4:4:4  | 176x144 | 10     | BT.709, tv                                    |
+| `vp9_p2_420_10bit.ivf`           | 2       | 10-bit 4:2:0 | 176x144 | 10     | BT.709, pc                                    |
+| `vp9_p0_16x16.ivf`               | 0       | 8-bit 4:2:0  | 16x16   | 12     | crf 63, small enough to embed whole           |
+| `vp9_p0_512x64_er_seg_tiles.ivf` | 0       | 8-bit 4:2:0  | 512x64  | 6      | error resilient, segmentation, 2 tile columns |
 
 The `vp9_p0_420_8bit.ivf` file has two superframes (packets 1 and 15),
 each holding a hidden alt-ref frame (`show_frame = 0`) followed by a shown
 inter frame.
+
+The `vp9_p0_512x64_er_seg_tiles.ivf` file uses error resilient mode in
+every frame, segmentation (libvpx cyclic refresh, `-aq-mode 3`) in the
+inter frames, and 2 tile columns (`tile_cols_log2 = 1`).
 
 
 # 2. Regenerating the Files

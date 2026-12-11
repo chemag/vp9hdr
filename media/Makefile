@@ -14,7 +14,8 @@ all: \
     vp9_p0_420_8bit.ivf \
     vp9_p1_444_8bit.ivf \
     vp9_p2_420_10bit.ivf \
-    vp9_p0_16x16.ivf
+    vp9_p0_16x16.ivf \
+    vp9_p0_512x64_er_seg_tiles.ivf
 
 # profile 0, 8-bit 4:2:0, 2-pass with alt-ref frames (superframes and hidden
 # frames), BT.709 limited range
@@ -47,6 +48,14 @@ vp9_p0_16x16.ivf:
 	$(FFMPEG) -y -f lavfi -i testsrc=size=16x16:rate=30 -frames:v 12 \
 	    -c:v libvpx-vp9 -pix_fmt yuv420p -crf 63 -b:v 0 -cpu-used 4 \
 	    -f ivf $@
+
+# profile 0, 8-bit 4:2:0, 512x64, error resilient mode, segmentation
+# (cyclic refresh, aq-mode 3, which needs the realtime deadline), and 2 tile
+# columns
+vp9_p0_512x64_er_seg_tiles.ivf:
+	$(FFMPEG) -y -f lavfi -i testsrc=size=512x64:rate=30 -frames:v 6 \
+	    -c:v libvpx-vp9 -pix_fmt yuv420p -b:v 50k -deadline realtime \
+	    -cpu-used 8 -aq-mode 3 -error-resilient 1 -tile-columns 1 -f ivf $@
 
 # ffmpeg's own parse of each file, to cross-check the vp9hdr output
 %.ivf.bsf: %.ivf

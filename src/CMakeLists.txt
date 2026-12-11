@@ -26,6 +26,7 @@ add_library(vp9hdr
     vp9_uncompressed_header_parser.cc
     vp9_superframe_index_parser.cc
     vp9_frame_parser.cc
+    vp9_ivf_parser.cc
 )
 
 target_include_directories(vp9hdr PUBLIC ../include/)

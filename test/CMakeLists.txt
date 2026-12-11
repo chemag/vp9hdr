@@ -25,3 +25,4 @@ function(add_vp9_test NAME)
 endfunction()
 
 add_vp9_test(vp9_common_unittest)
+add_vp9_test(vp9_color_config_parser_unittest)

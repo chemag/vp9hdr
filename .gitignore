@@ -10,3 +10,8 @@ logs/
 
 # ffmpeg trace_headers dumps (see media/Makefile)
 media/*.bsf
+
+# fuzzer corpus: only the seeds that fuzz/converter.py writes out of the
+# unittests are tracked, not what a fuzzing campaign adds
+fuzz/corpus/*/*
+!fuzz/corpus/*/unittest.*.bin

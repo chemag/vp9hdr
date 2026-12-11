@@ -157,6 +157,11 @@ endif()
 
 # Recurse into source code subdirectories.
 add_subdirectory(src)
+# the tool needs getopt_long(), which MSVC does not provide
+# TODO(chemag): add a getopt port (e.g. ya_getopt) for Windows
+if(NOT WIN32)
+  add_subdirectory(tools)
+endif()
 option(BUILD_VP9_TESTS "Build vp9 gtests" ON)
 if(BUILD_VP9_TESTS)
   enable_testing()

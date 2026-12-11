@@ -7,7 +7,7 @@
 cmake_minimum_required(VERSION 3.10)
 
 # https://cmake.org/cmake/help/v3.0/command/project.html
-project(vp9hdr VERSION 0.1)
+project(vp9hdr VERSION 0.2)
 
 # std::make_ptr requires C++14
 set(CMAKE_CXX_STANDARD 14)

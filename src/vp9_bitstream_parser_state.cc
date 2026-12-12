@@ -27,7 +27,7 @@ void Vp9BitstreamParserState::UpdateRefFrames(
     uint32_t frame_subsampling_x, uint32_t frame_subsampling_y,
     uint32_t frame_bit_depth) noexcept {
   for (uint32_t i = 0; i < kNumRefFrames; i++) {
-    if (((refresh_frame_flags >> i) & 0x1) == 1) {
+    if (((refresh_frame_flags >> i) & 0x1U) == 1) {
       ref_frame_valid[i] = true;
       ref_frame_width[i] = frame_width;
       ref_frame_height[i] = frame_height;

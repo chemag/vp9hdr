@@ -141,7 +141,7 @@ Vp9UncompressedHeaderParser::ParseUncompressedHeader(
     return nullptr;
   }
   // Profile = (profile_high_bit << 1) + profile_low_bit
-  uncompressed_header->profile = (uncompressed_header->profile_high_bit << 1) +
+  uncompressed_header->profile = (uncompressed_header->profile_high_bit << 1U) +
                                  uncompressed_header->profile_low_bit;
   if (uncompressed_header->profile == 3) {
     // reserved_zero  f(1)
@@ -411,10 +411,10 @@ Vp9UncompressedHeaderParser::ParseUncompressedHeader(
     uncompressed_header->render_height = uncompressed_header->frame_height;
   }
   // compute_image_size() (6.2.6)
-  uncompressed_header->mi_cols = (uncompressed_header->frame_width + 7) >> 3;
-  uncompressed_header->mi_rows = (uncompressed_header->frame_height + 7) >> 3;
-  uncompressed_header->sb64_cols = (uncompressed_header->mi_cols + 7) >> 3;
-  uncompressed_header->sb64_rows = (uncompressed_header->mi_rows + 7) >> 3;
+  uncompressed_header->mi_cols = (uncompressed_header->frame_width + 7) >> 3U;
+  uncompressed_header->mi_rows = (uncompressed_header->frame_height + 7) >> 3U;
+  uncompressed_header->sb64_cols = (uncompressed_header->mi_cols + 7) >> 3U;
+  uncompressed_header->sb64_rows = (uncompressed_header->mi_rows + 7) >> 3U;
 
   if (uncompressed_header->error_resilient_mode == 0) {
     // refresh_frame_context  f(1)

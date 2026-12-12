@@ -55,7 +55,7 @@ Vp9ColorConfigParser::ParseColorConfig(BitBuffer* bit_buffer,
   }
 
   // 7.2.2: profile_low_bit is the low bit of Profile
-  bool profile_low_bit = (color_config->profile & 0x1) == 1;
+  bool profile_low_bit = (color_config->profile & 0x1U) == 1;
   if (color_config->color_space != CS_RGB) {
     // color_range  f(1)
     if (!bit_buffer->ReadBits(1, color_config->color_range)) {
@@ -150,7 +150,7 @@ void Vp9ColorConfigParser::ColorConfigState::fdump(FILE* outfp,
   fdump_indent_level(outfp, indent_level);
   fprintf(outfp, "subsampling_y: %" PRIu32, subsampling_y);
 
-  if ((profile & 0x1) == 1) {
+  if ((profile & 0x1U) == 1) {
     fdump_indent_level(outfp, indent_level);
     fprintf(outfp, "reserved_zero: %" PRIu32, reserved_zero);
   }

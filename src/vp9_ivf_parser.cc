@@ -68,7 +68,7 @@ void fdump_fourcc(FILE* outfp, const std::string& fourcc) {
     if (c >= 0x20 && c < 0x7f) {
       fprintf(outfp, "%c", c);
     } else {
-      fprintf(outfp, "\\x%02x", static_cast<unsigned int>(c) & 0xff);
+      fprintf(outfp, "\\x%02x", static_cast<unsigned int>(c) & 0xffU);
     }
   }
 }

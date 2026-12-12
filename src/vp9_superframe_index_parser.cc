@@ -20,8 +20,10 @@ namespace {
 // B.4: the size of the superframe index described by a superframe header
 // byte (SzIndex = 2 + NumFrames * SzBytes)
 size_t GetIndexSize(uint8_t marker_byte) {
-  size_t sz_bytes = static_cast<size_t>((marker_byte >> 3) & 0x3) + 1;
-  size_t num_frames = static_cast<size_t>(marker_byte & 0x7) + 1;
+  // (marker_byte is promoted to int: take its bits as unsigned)
+  const uint32_t marker = marker_byte;
+  size_t sz_bytes = static_cast<size_t>((marker >> 3U) & 0x3U) + 1;
+  size_t num_frames = static_cast<size_t>(marker & 0x7U) + 1;
   return 2 + num_frames * sz_bytes;
 }
 }  // namespace
@@ -33,7 +35,7 @@ bool Vp9SuperframeIndexParser::HasSuperframeIndex(const uint8_t* data,
   }
   // 1. the final byte of the chunk has superframe_marker equal to 0b110
   uint8_t marker_byte = data[length - 1];
-  if ((marker_byte >> 5) != kSuperframeMarker) {
+  if ((static_cast<uint32_t>(marker_byte) >> 5U) != kSuperframeMarker) {
     return false;
   }
   // 2. SzIndex = 2 + NumFrames * SzBytes

@@ -12,6 +12,12 @@ the VP9 Bitstream & Decoding Process Specification v0.6), the superframe
 index (Annex B), and the IVF container. It does not parse the bool-coded
 compressed header or the tile data: it only locates them.
 
+Similar projects include [h264nal](https://github.com/chemag/h264nal),
+[h265nal](https://github.com/chemag/h265nal),
+[h266nal](https://github.com/chemag/h266nal),
+[av1obu](https://github.com/chemag/av1obu), and
+[av2obu](https://github.com/chemag/av2obu).
+
 
 # 1. Features
 

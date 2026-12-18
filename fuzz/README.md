@@ -16,8 +16,11 @@ The vp9hdr fuzzers are generated from the unittests, as in h264nal: the
 `// fuzzer::conv: begin` and `// fuzzer::conv: end` into a libFuzzer
 `LLVMFuzzerTestOneInput()` function, and writes every buffer that a
 unittest marks with `// fuzzer::conv: data` as a seed in
-`corpus/<fuzzer>/unittest.NN.bin`. Only those seeds are tracked in git;
-there is no separate corpus repository.
+`corpus/<fuzzer>/unittest.NN.bin`. `corpus/` is the `fuzz/corpus` submodule:
+the [vp9hdr-fuzzcorpus](https://github.com/chemag/vp9hdr-fuzzcorpus) repo,
+with the seeds plus the coverage the fuzzing campaigns found. It is not
+checked out by default: get it with
+`git submodule update --init --checkout --depth 1 -- fuzz/corpus`.
 
 
 # 1. Marking a Unittest

@@ -66,3 +66,25 @@ Then, from `fuzz/`:
   the [Makefile](Makefile) for fork mode, seeds, and artifacts), and
   `make fuzz-report` lists its findings. Campaigns are heavy: run them on
   a build machine, not on a desktop.
+
+
+# 4. UBSan Suppressions
+
+The fuzz build (`-DBUILD_CLANG_FUZZER=ON`) enables UBSan's
+unsigned-integer-overflow and implicit-conversion checks, which are
+recoverable: a report is printed, and the run goes on. libstdc++ has some
+unsigned arithmetic that wraps on purpose, and the checks flag it inside
+its own headers, e.g. `std::__do_uninit_fill_n()` (`stl_uninitialized.h`),
+which every `std::vector(n, value)` and `assign(n, value)` reaches. These
+are not vp9hdr bugs. [ubsan.supp](ubsan.supp) suppresses them (one entry
+per libstdc++ header, with the reason). Run the fuzzers, and the
+instrumented unit tests, with it:
+
+    $ UBSAN_OPTIONS=suppressions=fuzz/ubsan.supp build/fuzz/<name>_fuzzer ...
+
+The path is relative to the current directory: from `fuzz/`, use
+`UBSAN_OPTIONS=suppressions=ubsan.supp`. Add other options with `:` (e.g.
+`suppressions=fuzz/ubsan.supp:halt_on_error=1` to stop at the first
+report). UBSan applies suppressions to recoverable checks only. Add a
+header to the file only after checking that the report is inside the
+library's own code, not a wrap in vp9hdr passed in.
